@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CASINO EMPIRE — Digital Casino</title>
+<style>
+:root{
+ --felt:#075333;--felt2:#0b6841;--felt3:#043d29;
+ --red:#a92732;--red2:#d3444d;--gold:#d8b56b;--gold2:#f2dda5;
+ --cream:#f7f0df;--ink:#17231c;--panel:#101c19;--panel2:#182824;
+ --muted:#a9b8ad;--line:rgba(216,181,107,.28);
+ --shadow:0 24px 70px #0008;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#071d17;color:var(--cream);font-family:Inter,Segoe UI,Arial,sans-serif}
+body{background:
+ radial-gradient(ellipse at 50% -10%,#24543d 0,transparent 55%),
+ linear-gradient(135deg,#071d17,#0b241d 55%,#1b1115);overflow-x:hidden}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.hidden{display:none!important}
+#app{min-height:100vh}
+.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,60px);background:#081611eF;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:blur(16px)}
+.brand{font-family:Georgia,serif;font-size:22px;letter-spacing:2px;color:var(--gold2);font-weight:700}
+.brand span{color:#fff;font-weight:400}
+.top-actions{display:flex;align-items:center;gap:12px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:9px 15px;background:#10251d;color:var(--gold2);font-size:13px}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--gold2),#94652d);color:#24190e;font-weight:800}
+.nav{display:flex;justify-content:center;gap:8px;padding:12px;background:#091b15d9;border-bottom:1px solid #ffffff0d;position:sticky;top:72px;z-index:25;backdrop-filter:blur(12px)}
+.nav button{border:1px solid transparent;background:transparent;color:#aabbb0;border-radius:8px;padding:10px 18px;transition:.22s}
+.nav button:hover,.nav button.active{color:var(--gold2);background:#18372a;border-color:var(--line);transform:translateY(-2px)}
+main{width:min(1500px,100%);margin:auto;padding:28px clamp(14px,3vw,44px) 65px}
+.page{animation:pageIn .38s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.btn{border:1px solid var(--gold);border-radius:8px;padding:12px 20px;background:linear-gradient(135deg,#f1d99b,#bd9146);color:#241b0e;font-weight:800;letter-spacing:.5px;box-shadow:0 7px 22px #0003;transition:.2s}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.09);box-shadow:0 12px 28px #0005}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.red{background:linear-gradient(135deg,#d94b55,#8c202b);border-color:#e36a70;color:#fff}
+.btn.ghost{background:#ffffff08;color:var(--gold2);box-shadow:none}
+.btn.small{padding:8px 13px;font-size:12px}
+.kicker{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:800;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}
+h1{font:700 clamp(38px,6vw,68px)/.98 Georgia,serif;color:var(--gold2);letter-spacing:-1px}
+h2{font:700 29px Georgia,serif;color:var(--gold2)}
+h3{color:var(--gold2)}
+.muted{color:var(--muted)}
+.page-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:12px 0 24px}
+.panel{background:linear-gradient(145deg,#172b25,#0d1d19);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.stat{padding:20px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#1b3028,#102019)}
+.stat label{font-size:11px;letter-spacing:1.5px;color:var(--muted)}
+.stat strong{display:block;color:var(--gold2);font:700 27px Georgia,serif;margin-top:8px}
+footer{padding:22px;text-align:center;color:#83988a;border-top:1px solid #ffffff12;font-size:11px;letter-spacing:1px}
+
+/* landing */
+#home{min-height:calc(100vh - 170px);display:grid;place-items:center}
+.landing{width:min(1050px,100%);min-height:590px;border:1px solid #d8b56b66;border-radius:22px;overflow:hidden;position:relative;display:grid;place-items:center;text-align:center;padding:40px;background:
+ radial-gradient(ellipse at 50% 52%,#0d7548 0,#075333 38%,#042b20 75%),
+ repeating-linear-gradient(45deg,#ffffff05 0 2px,transparent 2px 6px);box-shadow:0 35px 100px #0009}
+.landing:before,.landing:after{content:"";position:absolute;inset:18px;border:1px solid #d8b56b55;border-radius:15px;pointer-events:none}
+.landing:after{inset:27px;border-color:#fff1}
+.landing-content{position:relative;z-index:1}
+.landing-mark{font:italic 20px Georgia,serif;color:var(--gold2);letter-spacing:8px}
+.landing h1{font-size:clamp(54px,9vw,100px);margin:18px 0 15px;text-shadow:0 8px 28px #0008}
+.landing p{color:#d3e2d6;letter-spacing:2px;font-size:12px;margin-bottom:32px}
+.play-main{font-size:17px;padding:17px 58px;border-radius:999px;letter-spacing:3px}
+.landing-deco{position:absolute;color:#f3dda2;opacity:.16;font:90px Georgia,serif}
+.landing-deco.a{left:7%;top:13%}.landing-deco.b{right:7%;bottom:12%}
+
+/* game selection wheel */
+#games{--scene:#075333}
+.game-select-wrap{border:1px solid var(--line);border-radius:22px;overflow:hidden;min-height:690px;position:relative;background:radial-gradient(ellipse at 50% 55%,var(--scene) 0%,#071d17 74%);transition:background .5s;box-shadow:var(--shadow)}
+.game-select-wrap:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#0002,transparent 45%,#0005),repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 5px);pointer-events:none}
+.selector-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:25px 28px}
+.selector-top h1{font-size:42px;margin:8px 0}
+.wheel-stage{position:relative;height:510px;display:grid;place-items:center;overflow:hidden}
+.wheel-ring{width:min(590px,88vw);height:min(590px,88vw);max-height:590px;max-width:590px;border-radius:50%;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid #d8b56b88;box-shadow:0 0 0 12px #d8b56b0c,0 0 60px #0008,inset 0 0 50px #0007;transition:transform 1.15s cubic-bezier(.15,.75,.12,1)}
+.wheel-ring:before{content:"";position:absolute;inset:15px;border-radius:50%;border:1px dashed #f2dda566}
+.wheel-ring:after{content:"";position:absolute;inset:47px;border-radius:50%;border:1px solid #ffffff18}
+.wheel-item{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;background:linear-gradient(145deg,#203b30,#0c2119);border:2px solid #c9a65f88;box-shadow:0 8px 22px #0008;color:#f8edcf;transition:.25s;cursor:pointer;user-select:none}
+.wheel-item .ico{font-size:30px}
+.wheel-item .name{font-size:11px;font-weight:800;letter-spacing:.5px}
+.wheel-item.selected{background:linear-gradient(145deg,#e9cf8a,#a97935);color:#241b10;border-color:#fff0bd;box-shadow:0 0 0 7px #e6c77d22,0 0 38px #e6c77d88;transform:scale(1.12)}
+.wheel-center{position:absolute;z-index:4;width:175px;height:175px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 35% 25%,#174b35,#061d15 75%);border:5px solid var(--gold);box-shadow:0 0 0 9px #0005,0 15px 40px #0009;padding:15px}
+.wheel-center .center-icon{font-size:35px}
+.wheel-center strong{color:var(--gold2);font:700 16px Georgia,serif}
+.wheel-center small{color:#b9c9bd;font-size:10px;letter-spacing:1px}
+.wheel-pointer{position:absolute;z-index:5;top:15px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:34px solid var(--gold2);filter:drop-shadow(0 5px 5px #0008)}
+.wheel-actions{position:relative;z-index:5;display:flex;justify-content:center;align-items:center;gap:12px;padding:0 20px 25px;flex-wrap:wrap}
+.play-wheel{min-width:190px;border-radius:999px;padding:16px 30px;font-size:14px;letter-spacing:2px}
+.selector-hint{text-align:center;color:#c1d3c7;font-size:12px;padding-bottom:22px;position:relative;z-index:2}
+@keyframes wheelSpin{0%{transform:translate(-50%,-50%) rotate(0)}100%{transform:translate(-50%,-50%) rotate(1080deg)}}
+.game-transition{position:fixed;inset:0;z-index:100;background:radial-gradient(circle,#1b6844,#061b14 65%);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s}
+.game-transition.active{opacity:1;pointer-events:auto}
+.transition-chip{width:95px;height:95px;border-radius:50%;border:9px dashed #f2dda5;background:radial-gradient(circle,#d8b56b,#97652d);box-shadow:0 0 0 8px #fff2,0 0 70px #f4d28a;animation:chipFly .9s ease-in-out infinite alternate}
+@keyframes chipFly{from{transform:translateY(-35px) rotate(0) scale(.8)}to{transform:translateY(35px) rotate(220deg) scale(1.12)}}
+.transition-label{font:italic 25px Georgia,serif;color:var(--gold2);margin-top:35px}
+
+/* game screens */
+#activeGame{min-height:calc(100vh - 170px);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:relative;box-shadow:var(--shadow);background:radial-gradient(ellipse at 50% 35%,var(--game-felt,#0c6741),#052c20 78%)}
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 22px;background:#061b15c9;border-bottom:1px solid #ffffff1b}
+.game-title{font:700 26px Georgia,serif;color:var(--gold2);margin:0}
+.game-body{padding:clamp(15px,3vw,35px);min-height:640px;display:flex;flex-direction:column;align-items:center}
+.table-caption{text-align:center;color:#e4d3a6;font-size:11px;letter-spacing:3px;margin:3px 0 18px}
+.bet-panel{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#071e17cc;border:1px solid #d8b56b66;border-radius:14px;padding:13px 18px;margin:15px auto 22px;max-width:100%;box-shadow:0 10px 25px #0005}
+.bet-panel strong{color:var(--gold2);font-size:12px;letter-spacing:1px}
+.bet-total{font:700 21px Georgia,serif;color:white;min-width:90px;text-align:center}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{width:43px;height:43px;border-radius:50%;border:4px dashed #fff9;outline:2px solid #171717;box-shadow:0 4px 8px #0007;display:grid;place-items:center;font-size:10px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000;transition:.15s}
+.chip:hover{transform:translateY(-5px) scale(1.08)}
+.chip[data-value="10"]{background:#e8e4d7;color:#29251d;text-shadow:none}
+.chip[data-value="50"]{background:#2469b5}.chip[data-value="100"]{background:#b52f3b}
+.chip[data-value="500"]{background:#252a2d}.chip[data-value="1000"]{background:#d5a944;color:#261c0b}
+.bet-total-row{display:flex;align-items:center;gap:10px}
+.table-felt{width:min(1100px,100%);min-height:400px;border:12px solid #604326;border-radius:220px;background:radial-gradient(ellipse at 50% 40%,#16804f,#075333 67%,#043522);box-shadow:inset 0 0 45px #002515,0 20px 40px #0008;padding:30px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.table-felt:before{content:"";position:absolute;inset:12px;border:1px solid #e3c47b66;border-radius:200px;pointer-events:none}
+.hand-area{position:relative;z-index:1;text-align:center;min-height:130px}
+.hand-label{font-size:12px;letter-spacing:2px;color:#e5d39f;margin:6px 0 12px}
+.cards{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;min-height:105px}
+.play-card{width:75px;height:108px;border-radius:9px;background:linear-gradient(145deg,#fffdf5,#e8e1d0);color:#171717;box-shadow:0 9px 18px #0006;position:relative;display:flex;align-items:center;justify-content:center;font:700 29px Georgia,serif;border:1px solid #d3cbb8;animation:cardDeal .42s cubic-bezier(.2,.8,.2,1) both;transform-origin:top center}
+.play-card.red{color:#bb2737}
+.play-card:before{content:attr(data-corner);position:absolute;left:6px;top:5px;font:700 11px Arial;white-space:pre}
+.play-card:after{content:attr(data-corner);position:absolute;right:6px;bottom:5px;font:700 11px Arial;transform:rotate(180deg);white-space:pre}
+.play-card .suit{font-size:39px}
+.play-card.back{background:repeating-linear-gradient(45deg,#9b2430 0 5px,#e6c77c 5px 7px,#9b2430 7px 12px);border:5px solid #f4e7c7;color:transparent}
+@keyframes cardDeal{from{opacity:0;transform:translateY(-70px) rotate(-12deg) scale(.8)}to{opacity:1;transform:none}}
+.hand-score{color:#f5e4b7;font-weight:700;margin-top:6px}
+.table-message{font:italic 21px Georgia,serif;color:var(--gold2);text-align:center;min-height:32px;margin:16px}
+.game-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px}
+.table-pot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#071c15cc;border:1px solid #e4c47d;border-radius:999px;padding:8px 17px;color:#f3dda5;font-size:12px;z-index:2;white-space:nowrap}
+.small-note{font-size:11px;color:#b9c9bd;text-align:center;margin:10px}
+
+/* roulette */
+.roulette-layout{width:min(1200px,100%);display:grid;grid-template-columns:minmax(260px,390px) 1fr;gap:28px;align-items:center}
+.roulette-stage{display:grid;place-items:center;min-height:420px;position:relative}
+.roulette-wheel{width:min(360px,78vw);height:min(360px,78vw);border-radius:50%;position:relative;border:13px solid #5b3b20;background:repeating-conic-gradient(#d5b66e 0deg 1.3deg,#1a1712 1.3deg 2deg);box-shadow:0 0 0 7px #d5b66e,0 0 0 13px #302116,0 18px 45px #000b,inset 0 0 20px #000}
+.roulette-wheel:before{content:"";position:absolute;inset:12px;border-radius:50%;background:conic-gradient(from -4.86deg,#17613c 0deg 9.73deg,#b82b35 9.73deg 19.46deg,#16191a 19.46deg 29.19deg,#b82b35 29.19deg 38.92deg,#16191a 38.92deg 48.65deg,#b82b35 48.65deg 58.38deg,#16191a 58.38deg 68.11deg,#b82b35 68.11deg 77.84deg,#16191a 77.84deg 87.57deg,#b82b35 87.57deg 97.3deg,#16191a 97.3deg 107.03deg,#b82b35 107.03deg 116.76deg,#16191a 116.76deg 126.49deg,#b82b35 126.49deg 136.22deg,#16191a 136.22deg 145.95deg,#b82b35 145.95deg 155.68deg,#16191a 155.68deg 165.41deg,#b82b35 165.41deg 175.14deg,#16191a 175.14deg 184.87deg,#b82b35 184.87deg 194.6deg,#16191a 194.6deg 204.33deg,#b82b35 204.33deg 214.06deg,#16191a 214.06deg 223.79deg,#b82b35 223.79deg 233.52deg,#16191a 233.52deg 243.25deg,#b82b35 243.25deg 252.98deg,#16191a 252.98deg 262.71deg,#b82b35 262.71deg 272.44deg,#16191a 272.44deg 282.17deg,#b82b35 282.17deg 291.9deg,#16191a 291.9deg 301.63deg,#b82b35 301.63deg 311.36deg,#16191a 311.36deg 321.09deg,#b82b35 321.09deg 330.82deg,#16191a 330.82deg 340.55deg,#b82b35 340.55deg 350.28deg,#16191a 350.28deg 360deg);border:5px solid #d2b16b;box-shadow:inset 0 0 15px #000}
+.roulette-wheel:after{content:"";position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e6cc85,#98713a 65%,#4b351c);border:7px solid #6e4a24;box-shadow:0 0 0 5px #d8b56b}
+.roulette-numbers{position:absolute;inset:0;border-radius:50%;z-index:2;pointer-events:none}
+.rnum{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;color:white;font-size:10px;font-weight:800;text-align:center;text-shadow:0 1px 3px #000;transform-origin:center}
+.ball-track{position:absolute;inset:3px;border-radius:50%;z-index:5;pointer-events:none}
+.ball{position:absolute;width:13px;height:13px;left:50%;top:7px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 30% 25%,white,#b7b7b7 65%,#555);box-shadow:0 2px 5px #000;transform-origin:6px 165px}
+.roulette-wheel.spinning{animation:wheelRotate 4.1s cubic-bezier(.08,.72,.15,1)}
+.ball-track.spinning{animation:ballRotate 3.8s cubic-bezier(.1,.7,.12,1)}
+@keyframes wheelRotate{to{transform:rotate(1260deg)}}
+@keyframes ballRotate{to{transform:rotate(-1800deg)}}
+.roulette-board{display:grid;grid-template-columns:repeat(12,minmax(22px,1fr));gap:4px;width:100%;background:#061a14aa;padding:12px;border:1px solid var(--line);border-radius:12px}
+.r-cell{border:1px solid #d5b66e88;background:#171b19;color:white;min-height:39px;border-radius:4px;font-weight:800;font-size:12px;transition:.15s}
+.r-cell.red-cell{background:#a92732}.r-cell.green-cell{background:#12633e}
+.r-cell:hover,.r-cell.selected{outline:2px solid var(--gold2);transform:translateY(-2px)}
+.bet-targets{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.bet-target{background:#14271f;border:1px solid var(--line);border-radius:6px;padding:9px 13px;color:#f4e7c7;font-size:12px}
+.bet-target.selected{background:#b18a48;color:#1c160b}
+.bet-chip{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#d8b56b;color:#23190b;font-size:9px;font-weight:900;margin-left:4px}
+
+/* slots */
+.slot-cabinet{width:min(680px,100%);padding:22px;border-radius:28px;border:9px solid #6d4724;background:linear-gradient(145deg,#d4ad5e,#6c391d 45%,#281b18);box-shadow:0 25px 55px #0009,inset 0 0 0 3px #f1d58a;position:relative}
+.slot-marquee{background:linear-gradient(90deg,#6b101b,#d13d42,#6b101b);border:4px ridge #e4c57c;border-radius:15px;text-align:center;padding:12px;color:#ffe9a8;font:900 clamp(20px,4vw,34px) Georgia,serif;letter-spacing:4px;text-shadow:0 3px 5px #000;box-shadow:0 0 25px #ffcf65aa}
+.slot-lights{display:flex;justify-content:space-around;margin:8px 0}
+.slot-lights i{width:9px;height:9px;background:#ffe69a;border-radius:50%;box-shadow:0 0 10px #ffe69a;animation:blink .8s infinite alternate}
+.slot-lights i:nth-child(2n){animation-delay:.4s}
+@keyframes blink{to{opacity:.2;box-shadow:none}}
+.slot-window{display:flex;justify-content:center;gap:10px;padding:18px;background:linear-gradient(#151515,#38312b,#101010);border:8px ridge #c7a25b;border-radius:12px;box-shadow:inset 0 8px 20px #000}
+.reel-window{height:135px;width:clamp(75px,18vw,135px);overflow:hidden;background:linear-gradient(#fffdf3,#d8d0bc);border-radius:8px;border:3px solid #76562b;box-shadow:inset 0 0 18px #0005;position:relative}
+.reel-strip{display:flex;flex-direction:column;align-items:center;transform:translateY(0)}
+.reel-symbol{height:129px;width:100%;display:grid;place-items:center;font-size:clamp(44px,7vw,72px);flex-shrink:0;text-shadow:0 3px 4px #0002}
+.reel-window:after{content:"";position:absolute;inset:0;background:linear-gradient(#0002,transparent 22%,transparent 78%,#0002);pointer-events:none}
+.slot-controls{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px}
+.slot-lever{width:52px;height:52px;border-radius:50%;border:5px solid #f2d88d;background:radial-gradient(circle at 30% 25%,#f45c5c,#8b1724);color:white;font-size:23px;box-shadow:0 5px 12px #0008;transition:.2s}
+.slot-lever:hover{transform:rotate(25deg) scale(1.08)}
+.slot-result{color:#fff0bb;text-align:center;font:italic 21px Georgia,serif;min-height:32px;margin-top:14px}
+
+/* dice */
+.dice-stage{display:flex;gap:35px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:280px}
+.die{width:115px;height:115px;border-radius:22px;background:linear-gradient(145deg,#fffef7,#d8d1c1);box-shadow:inset -7px -8px 16px #7775,inset 5px 5px 12px #fff,0 18px 28px #0008;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:17px;gap:5px;transform-style:preserve-3d}
+.dot{width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#555,#111);align-self:center;justify-self:center;opacity:0}
+.dot.on{opacity:1}
+.die.rolling{animation:diceRoll .8s ease-in-out}
+@keyframes diceRoll{0%{transform:rotate(0) scale(1)}25%{transform:rotate(110deg) translateY(-30px) scale(1.1)}60%{transform:rotate(300deg) translateY(10px)}100%{transform:rotate(720deg) scale(1)}}
+
+/* tutorial modal/settings */
+.modal{position:fixed;inset:0;z-index:80;background:#000a;display:grid;place-items:center;padding:18px;backdrop-filter:blur(8px)}
+.modal-card{width:min(560px,100%);background:linear-gradient(145deg,#1a3028,#0b1915);border:1px solid var(--gold);border-radius:16px;padding:25px;box-shadow:0 30px 90px #000b;animation:pageIn .25s ease}
+.modal-card h2{margin-bottom:10px}
+.modal-card p,.modal-card li{color:#c3d0c6;line-height:1.65}
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px 0;border-bottom:1px solid #ffffff12}
+input,select{background:#081c15;color:#f7f0df;border:1px solid var(--line);border-radius:7px;padding:10px}
+.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:#172a22;border:1px solid var(--gold);color:var(--gold2);padding:12px 18px;border-radius:9px;opacity:0;transition:.25s;z-index:120;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.roulette-layout{grid-template-columns:1fr}.roulette-stage{min-height:360px}.wheel-stage{height:470px}}
+@media(max-width:600px){.topbar{height:62px;padding:0 12px}.brand{font-size:16px}.nav{top:62px;justify-content:flex-start;overflow:auto}.nav button{white-space:nowrap;padding:9px 12px;font-size:12px}main{padding:14px 10px 45px}.landing{min-height:540px;padding:22px}.selector-top{padding:18px;align-items:flex-start}.selector-top h1{font-size:31px}.wheel-stage{height:390px}.wheel-ring{width:340px;height:340px}.wheel-item{width:82px;height:82px;margin:-41px}.wheel-item .ico{font-size:22px}.wheel-item .name{font-size:9px}.wheel-center{width:135px;height:135px}.wheel-center .center-icon{font-size:26px}.table-felt{border-radius:32px;border-width:8px;padding:16px;min-height:420px}.play-card{width:52px;height:77px;font-size:22px}.play-card .suit{font-size:29px}.game-body{min-height:560px;padding:14px}.roulette-board{gap:2px;padding:6px}.r-cell{font-size:9px;min-height:31px}.bet-panel{padding:10px}.chip{width:37px;height:37px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="topbar">
+ <div class="brand">♠ CASINO <span>EMPIRE</span></div>
+ <div class="top-actions"><div class="pill">◈ <span id="topCredits">10,000</span> CR</div><div class="avatar" id="avatar">J</div></div>
+</header>
+<nav class="nav">
+ <button class="active" data-page="home">⌂ Home</button>
+ <button data-page="games">♠ Game Tables</button>
+ <button data-page="scoreboard">♛ Scoreboard</button>
+ <button data-page="stats">▤ Statistics</button>
+ <button data-page="multiplayer">◎ Multiplayer</button>
+ <button data-page="settings">⚙ Settings</button>
+</nav>
+<main>
+<section id="home" class="page">
+ <div class="landing">
+  <div class="landing-deco a">♠</div><div class="landing-deco b">♦</div>
+  <div class="landing-content">
+   <div class="landing-mark">THE CLASSIC DIGITAL CASINO</div>
+   <h1>CASINO<br>EMPIRE</h1>
+   <p>YOUR TABLE. YOUR GAME. YOUR EMPIRE.</p>
+   <button class="btn play-main" onclick="showPage('games')">▶ &nbsp; PLAY</button>
+  </div>
+ </div>
+</section>
+<section id="games" class="page hidden">
+ <div class="game-select-wrap" id="selectorScene">
+  <div class="selector-top"><div><div class="kicker">CHOOSE YOUR TABLE</div><h1>GAME SELECT</h1><div class="muted">Drehe das Rad oder wähle einen Tisch.</div></div><button class="btn ghost small" onclick="showPage('settings')">⚙ Settings</button></div>
+  <div class="wheel-stage"><div class="wheel-pointer"></div><div class="wheel-ring" id="wheelRing"></div>
+   <div class="wheel-center"><div class="center-icon" id="centerIcon">♠</div><strong id="centerName">BLACKJACK</strong><small>SELECTED GAME</small></div>
+  </div>
+  <div class="wheel-actions"><button class="btn ghost" onclick="rotateWheel(-1)">◀ PREVIOUS</button><button class="btn play-wheel" onclick="launchSelected()">PLAY GAME&nbsp; →</button><button class="btn ghost" onclick="spinWheel()">SPIN WHEEL ⟳</button><button class="btn ghost" onclick="rotateWheel(1)">NEXT ▶</button></div>
+  <div class="selector-hint">Tipp: Du kannst auch direkt auf ein Spiel im Rad klicken.</div>
+ </div>
+ <section id="activeGame" class="hidden"></section>
+</section>
+<section id="scoreboard" class="page hidden">
+ <div class="page-head"><div><div class="kicker">HALL OF FAME</div><h1>Scoreboard</h1><p class="muted">Deine besten Ergebnisse und fiktive Casino-Champions.</p></div></div>
+ <div class="panel" style="overflow:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th>RANK</th><th>PLAYER</th><th>WINS</th><th>NET SCORE</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
+</section>
+<section id="stats" class="page hidden">
+ <div class="page-head"><div><div class="kicker">PLAYER ANALYTICS</div><h1>Statistics</h1></div></div>
+ <div class="grid">
+  <div class="stat"><label>WINS / POINTS EARNED</label><strong id="sIncome">0 CR</strong></div>
+  <div class="stat"><label>POINTS SPENT</label><strong id="sExpenses">0 CR</strong></div>
+  <div class="stat"><label>NET RESULT</label><strong id="sNet">0 CR</strong></div>
+  <div class="stat"><label>WIN RATE</label><strong id="sWinrate">0%</strong></div>
+  <div class="stat"><label>WINS</label><strong id="sWins">0</strong></div>
+  <div class="stat"><label>LOSSES</label><strong id="sLosses">0</strong></div>
+  <div class="stat"><label>ROUNDS</label><strong id="sRounds">0</strong></div>
+  <div class="stat"><label>BEST ROUND</label><strong id="sBiggest">0 CR</strong></div>
+ </div>
+ <h2 style="margin-top:30px">Credit History</h2><div class="panel"><canvas id="chart" width="1000" height="250" style="width:100%;height:220px"></canvas></div>
+ <h2 style="margin-top:30px">Recent Games</h2><div class="panel" style="overflow:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th>GAME</th><th>ENTRY</th><th>RESULT</th><th>CHANGE</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+</section>
+<section id="multiplayer" class="page hidden">
+ <div class="page-head"><div><div class="kicker">PLAY WITH FRIENDS</div><h1>Multiplayer</h1><p class="muted">Private rooms for up to five players.</p></div></div>
+ <div class="grid">
+  <div class="panel"><h2>Create a lobby</h2><p class="muted">Erstelle einen privaten Raum und teile den Code mit Freunden.</p><button class="btn" onclick="createLobby()">CREATE ROOM</button></div>
+  <div class="panel"><h2>Join a lobby</h2><p class="muted">Gib den sechsstelligen Raumcode ein.</p><input id="joinCode" maxlength="6" placeholder="ROOM CODE"><button class="btn" onclick="joinLobby()">JOIN ROOM</button></div>
+ </div><div id="lobbyStatus" class="panel hidden" style="margin-top:20px"></div>
+ <p class="small-note">Online-Multiplayer wird in einer späteren Version mit Firebase verbunden. Die Lobby-Funktionen sind hier noch eine Vorschau.</p>
+</section>
+<section id="settings" class="page hidden">
+ <div class="page-head"><div><div class="kicker">PERSONALIZE YOUR CASINO</div><h1>Settings</h1><p class="muted">Passe Karten, Sprache und Casino-Atmosphäre an.</p></div></div>
+ <div class="panel">
+  <div class="setting-row"><div><b>Card design</b><div class="small-note">Rückseite deiner Spielkarten</div></div><select id="cardSkin" onchange="setSetting('cardSkin',this.value)"><option value="red">Classic Red</option><option value="blue">Royal Blue</option><option value="gold">Gold Pattern</option><option value="black">Midnight Black</option></select></div>
+  <div class="setting-row"><div><b>Language</b><div class="small-note">Oberflächensprache (weitere Übersetzungen folgen)</div></div><select id="language" onchange="setSetting('language',this.value)"><option value="de">Deutsch</option><option value="en">English (coming soon)</option></select></div>
+  <div class="setting-row"><div><b>Casino background</b><div class="small-note">Farbwelt der Spieltische</div></div><select id="background" onchange="setSetting('background',this.value)"><option value="green">Classic Green</option><option value="red">Royal Red</option><option value="blue">Midnight Blue</option></select></div>
+  <div class="setting-row"><div><b>Sound effects</b><div class="small-note">Sound ist standardmäßig deaktiviert</div></div><select id="sound" onchange="setSetting('sound',this.value)"><option value="off">Off</option><option value="on">On</option></select></div>
+  <div class="setting-row"><div><b>Reset local game</b><div class="small-note">Setzt Profil, Verlauf und Credits zurück.</div></div><button class="btn red small" onclick="resetGame()">RESET</button></div>
+ </div>
+</section>
+</main>
+<footer>CASINO EMPIRE · VIRTUAL ARCADE CREDITS · NO REAL-MONEY PLAY</footer>
+</div>
+<div class="game-transition" id="transition"><div style="text-align:center"><div class="transition-chip"></div><div class="transition-label">Entering the table...</div></div></div>
+<div class="modal hidden" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-card" id="modalCard"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='casinoEmpire_v02';
+const defaults={credits:10000,earned:0,spent:0,wins:0,losses:0,rounds:0,best:0,history:[],chart:[10000],settings:{cardSkin:'red',language:'de',background:'green',sound:'off'}};
+let data;try{data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};data.settings={...defaults.settings,...(data.settings||{})}}catch(e){data={...defaults}}
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('de-DE');
+const games=[
+ {id:'blackjack',name:'BLACKJACK',icon:'♠',scene:'#075333',desc:'21 gegen den Dealer'},
+ {id:'roulette',name:'ROULETTE',icon:'🎡',scene:'#671d28',desc:'Das klassische Rad'},
+ {id:'slots',name:'ROYAL SLOTS',icon:'🎰',scene:'#5b281e',desc:'Drei rotierende Walzen'},
+ {id:'dice',name:'DICE',icon:'⚄',scene:'#164b68',desc:'Würfel-Arcade'},
+ {id:'poker',name:'POKER',icon:'♣',scene:'#123d32',desc:'Five-card draw gegen CPUs'},
+ {id:'baccarat',name:'BACCARAT',icon:'♦',scene:'#43213c',desc:'Player gegen Banker'},
+ {id:'higher',name:'HIGHER / LOWER',icon:'🂡',scene:'#183c58',desc:'Die nächste Karte erraten'}
+];
+let selected=0,activeGame=null,bj=null,rouletteBusy=false,slotBusy=false,diceBusy=false,rouletteSelection={kind:'red',number:17,chip:50},lobbyCode=null;
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));updateHeader()}
+function updateHeader(){$('topCredits').textContent=fmt(data.credits)}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='stats')renderStats();if(id==='scoreboard')renderScore();if(id==='games')backToWheel();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function drawWheel(){
+ const ring=$('wheelRing');ring.innerHTML='';
+ const n=games.length,rad=ring.clientWidth/2-57;
+ games.forEach((g,i)=>{
+  const angle=(i*360/n)-90;
+  const item=document.createElement('div');item.className='wheel-item'+(i===selected?' selected':'');
+  item.style.left=`calc(50% + ${Math.cos(angle*Math.PI/180)*rad}px)`;
+  item.style.top=`calc(50% + ${Math.sin(angle*Math.PI/180)*rad}px)`;
+  item.innerHTML=`<div class="ico">${g.icon}</div><div class="name">${g.name}</div>`;
+  item.onclick=()=>{selected=i;updateWheel()};
+  ring.appendChild(item);
+ });
+ updateWheel();
+}
+function updateWheel(){
+ const g=games[selected];$('centerIcon').textContent=g.icon;$('centerName').textContent=g.name;
+ $('selectorScene').style.setProperty('--scene',g.scene);
+ $('wheelRing').querySelectorAll('.wheel-item').forEach((el,i)=>el.classList.toggle('selected',i===selected));
+}
+function rotateWheel(d){selected=(selected+d+games.length)%games.length;updateWheel()}
+function spinWheel(){
+ const ring=$('wheelRing');const chosen=Math.floor(Math.random()*games.length);
+ const turns=4+Math.floor(Math.random()*3);
+ const step=360/games.length;
+ const target=turns*360+(360-chosen*step);
+ ring.style.transition='transform 1.8s cubic-bezier(.12,.75,.12,1)';
+ ring.style.transform=`translate(-50%,-50%) rotate(${target}deg)`;
+ setTimeout(()=>{selected=chosen;ring.style.transform='translate(-50%,-50%) rotate(0deg)';ring.style.transition='none';updateWheel()},1850);
+}
+function launchSelected(){
+ const g=games[selected];const overlay=$('transition');overlay.classList.add('active');
+ setTimeout(()=>{overlay.classList.remove('active');openGame(g.id)},950);
+}
+function backToWheel(){if($('activeGame'))$('activeGame').classList.add('hidden');$('selectorScene').classList.remove('hidden');activeGame=null}
+function openGame(id){
+ activeGame=id;$('selectorScene').classList.add('hidden');const root=$('activeGame');root.classList.remove('hidden');root.style.setProperty('--game-felt',games.find(g=>g.id===id).scene);
+ const g=games.find(x=>x.id===id);
+ root.innerHTML=`<div class="game-top"><button class="btn ghost small" onclick="backToWheel()">← GAME SELECT</button><div class="game-title">${g.icon} ${g.name}</div><div class="pill">◈ ${fmt(data.credits)} CR</div></div><div class="game-body" id="gameBody">${gameMarkup(id)}</div>`;
+ if(id==='blackjack')bjReset();
+ if(id==='roulette')initRoulette();
+ if(id==='slots')initSlots();
+ if(id==='dice')initDice();
+ if(id==='poker')initPoker();
+ if(id==='higher')initHigher();
+}
+function tutorial(id){
+ const content={
+ blackjack:['Blackjack – Ziel des Spiels',['Du spielst gegen den Dealer und möchtest näher an 21 kommen, ohne 21 zu überschreiten.','Karten 2–10 zählen ihren Zahlenwert. Bube, Dame und König zählen 10. Ein Ass zählt 1 oder 11.','Wähle deine Einsatz-Chips und drücke DEAL. Mit HIT ziehst du eine Karte, mit STAND beendest du deinen Zug.','Der Dealer zieht bis mindestens 17. Ein höherer Wert bis 21 gewinnt. Bei Gleichstand gibt es einen Push.']],
+ roulette:['Roulette – Regeln',['Wähle einen Einsatz-Chip und platziere ihn auf einem Feld des Layouts.','Bei Rot/Schwarz, Gerade/Ungerade und 1–18/19–36 gewinnst du bei passendem Ergebnis. Die Null gewinnt keine dieser Außenwetten.','Eine exakte Zahl ist schwieriger zu treffen und hat eine höhere Punkte-Auszahlung.','Drücke SPIN. Das Rad und die Kugel drehen sich; danach wird das Ergebnis angezeigt.']],
+ slots:['Royal Slots – Regeln',['Wähle einen Chipwert und drücke SPIN.','Drei gleiche Symbole ergeben einen größeren Arcade-Punktebonus. Zwei gleiche Symbole ergeben einen kleineren Bonus.','Die Walzen laufen nacheinander aus und stoppen mit einer Animation.']],
+ dice:['Dice – Regeln',['Wähle einen Chipwert und eine Zahl von 1 bis 6.','Würfle. Triffst du deine gewählte Zahl, erhältst du den festgelegten Punktebonus.','Die Würfelanimation zeigt das Ergebnis.']],
+ poker:['Five-card Draw – Regeln',['Du erhältst fünf Karten. Ziel ist eine möglichst starke Pokerhand.','Du kannst Karten auswählen, die du tauschen möchtest, und danach DRAW drücken.','Die CPU erhält ebenfalls eine Hand. Die stärkere Kombination gewinnt.','Handrangfolge: High Card, Pair, Two Pair, Three of a Kind, Straight, Flush, Full House, Four of a Kind, Straight Flush.']],
+ baccarat:['Baccarat – Regeln',['Du wählst Player oder Banker. Beide Seiten erhalten Kartenwerte.','Karten 2–9 zählen ihren Zahlenwert, 10 und Bildkarten zählen 0, Ass zählt 1.','Es zählt nur die Einerstelle der Summe. Die Seite näher an 9 gewinnt.']],
+ higher:['Higher or Lower – Regeln',['Eine Karte wird aufgedeckt. Du entscheidest, ob die nächste Karte einen höheren oder niedrigeren Rang hat.','Ass ist niedrig, danach 2 bis König.','Bei Gleichstand gibt es keinen Treffer.']
+ ]};
+ const [title,lines]=content[id]||['Tutorial',['Spielregeln werden ergänzt.']];
+ $('modalCard').innerHTML=`<div class="kicker">HOW TO PLAY</div><h2>${title}</h2><ol>${lines.map(x=>`<li>${x}</li>`).join('')}</ol><button class="btn" onclick="closeModal()">GOT IT</button>`;
+ $('modal').classList.remove('hidden');
+}
+function closeModal(){$('modal').classList.add('hidden')}
+function tutorialButton(id){return `<button class="btn ghost small" onclick="tutorial('${id}')">? TUTORIAL</button>`}
+function chips(){return `<div class="chip-row">${[10,50,100,500,1000].map(v=>`<button class="chip" data-value="${v}" onclick="setChip(${v})">${v}</button>`).join('')}</div>`}
+let currentChip=50;
+function setChip(v){currentChip=v;document.querySelectorAll('.chip').forEach(c=>c.style.transform=Number(c.dataset.value)===v?'translateY(-5px) scale(1.12)':'');document.querySelectorAll('.bet-total').forEach(e=>e.textContent=fmt(currentChip))}
+function betPanel(){return `<div class="bet-panel"><strong>SELECT CHIP</strong>${chips()}<div class="bet-total-row"><strong>CHIP VALUE</strong><span class="bet-total">${currentChip}</span><span class="small-note">ARCADE POINTS</span></div></div>`}
+function takePoints(n){if(n<=0||n>data.credits){toast('Not enough arcade credits.');return false}data.credits-=n;data.spent+=n;persist();return true}
+function payPoints(n){if(n>0){data.credits+=n;data.earned+=n;data.best=Math.max(data.best,n)}persist()}
+function finishRound(game,stake,payout){
+ const change=payout-stake;data.rounds++;
+ if(change>0)data.wins++;else if(change<0)data.losses++;
+ data.history.unshift({game,stake,change,time:new Date().toLocaleString('de-DE')});data.history=data.history.slice(0,40);
+ data.chart.push(data.credits);data.chart=data.chart.slice(-35);
+ payPoints(payout);
+}
+function playFrame(game,extra=''){return `<div class="row" style="width:min(1100px,100%);justify-content:space-between;align-items:center"><div class="table-caption">${game.toUpperCase()} · CLASSIC TABLE</div><div>${tutorialButton(game)}</div></div>${betPanel()}${extra}`}
+function card(rank,suit){return {rank,suit}}
+const suits=['♠','♥','♦','♣'],ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+function randomCard(){return card(ranks[Math.floor(Math.random()*13)],suits[Math.floor(Math.random()*4)])}
+function cardValue(c){return c.rank==='A'?11:['K','Q','J'].includes(c.rank)?10:Number(c.rank)}
+function handValue(hand){let v=0,a=0;hand.forEach(c=>{v+=cardValue(c);if(c.rank==='A')a++});while(v>21&&a){v-=10;a--}return v}
+function cardHTML(c,back=false){
+ if(back)return `<div class="play-card back"></div>`;
+ const red=['♥','♦'].includes(c.suit),skin=data.settings.cardSkin;
+ const style=skin==='blue'?'background:repeating-linear-gradient(45deg,#173e71 0 5px,#d8b56b 5px 7px,#173e71 7px 12px)':skin==='gold'?'background:repeating-linear-gradient(45deg,#79551e 0 5px,#e6cb81 5px 7px,#79551e 7px 12px)':skin==='black'?'background:repeating-linear-gradient(45deg,#171717 0 5px,#777 5px 7px,#171717 7px 12px)':'';
+ return `<div class="play-card ${red?'red':''}" style="${skin!=='red'&&skin!=='blue'&&skin!=='gold'&&skin!=='black'?'': ''}" data-corner="${c.rank}${c.suit}"><span class="suit">${c.suit}</span></div>`;
+}
+function blackjackMarkup(){return playFrame('blackjack',`<div class="table-felt"><div class="hand-area"><div class="hand-label">DEALER <span id="dealerScore"></span></div><div class="cards" id="dealerCards"></div></div><div class="table-pot">POT&nbsp; <b id="bjPot">0</b> CR</div><div class="table-message" id="bjMessage">Choose your chips and deal a hand.</div><div class="hand-area"><div class="hand-label">YOUR HAND <span id="playerScore"></span></div><div class="cards" id="playerCards"></div></div></div><div class="game-controls"><button class="btn" id="bjDeal" onclick="bjDeal()">DEAL</button><button class="btn ghost" id="bjHit" onclick="bjHit()" disabled>HIT</button><button class="btn ghost" id="bjStand" onclick="bjStand()" disabled>STAND</button></div>`)}
+function bjReset(){bj=null;currentChip=50;setChip(50)}
+function bjDeal(){
+ if(bj?.active)return;const stake=currentChip;if(!takePoints(stake))return;
+ bj={stake,pot:stake*2,player:[randomCard(),randomCard()],dealer:[randomCard(),randomCard()],active:true};
+ $('bjPot').textContent=fmt(bj.pot);$('bjMessage').textContent='Your move: HIT or STAND.';
+ $('bjDeal').disabled=true;$('bjHit').disabled=false;$('bjStand').disabled=false;renderBJ(true);
+ if(handValue(bj.player)===21)bjStand();
+}
+function renderBJ(hide){
+ $('playerCards').innerHTML=bj.player.map(c=>cardHTML(c)).join('');
+ $('dealerCards').innerHTML=bj.dealer.map((c,i)=>i===1&&hide?cardHTML(null,true):cardHTML(c)).join('');
+ $('playerScore').textContent=handValue(bj.player);$('dealerScore').textContent=hide?cardValue(bj.dealer[0]):handValue(bj.dealer);
+}
+function bjHit(){if(!bj?.active)return;bj.player.push(randomCard());renderBJ(true);if(handValue(bj.player)>21)bjFinish()}
+function bjStand(){if(!bj?.active)return;while(handValue(bj.dealer)<17)bj.dealer.push(randomCard());bjFinish()}
+function bjFinish(){
+ if(!bj?.active)return;bj.active=false;renderBJ(false);
+ const p=handValue(bj.player),d=handValue(bj.dealer);let payout=0,msg='';
+ if(p>21)msg='BUST — dealer takes the round.';
+ else if(d>21||p>d){payout=bj.stake*2;msg='YOU WIN — well played!'}
+ else if(p===d){payout=bj.stake;msg='PUSH — your entry points return.'}
+ else msg='DEALER WINS.';
+ $('bjMessage').textContent=msg;$('bjDeal').disabled=false;$('bjHit').disabled=true;$('bjStand').disabled=true;
+ finishRound('Blackjack',bj.stake,payout);$('bjPot').textContent='0';
+}
+
+/* Roulette table */
+function rouletteMarkup(){return playFrame('roulette',`<div class="roulette-layout"><div class="roulette-stage"><div class="roulette-wheel" id="rouletteWheel"><div class="roulette-numbers" id="rouletteNumbers"></div><div class="ball-track" id="ballTrack"><div class="ball"></div></div></div></div><div><div class="table-caption">EUROPEAN ROULETTE · ZERO POCKET</div><div class="roulette-board" id="rouletteBoard"></div><div class="bet-targets"><button class="bet-target selected" data-kind="red" onclick="selectRouletteBet('red')">RED 1:1</button><button class="bet-target" data-kind="black" onclick="selectRouletteBet('black')">BLACK 1:1</button><button class="bet-target" data-kind="even" onclick="selectRouletteBet('even')">EVEN 1:1</button><button class="bet-target" data-kind="odd" onclick="selectRouletteBet('odd')">ODD 1:1</button><button class="bet-target" data-kind="low" onclick="selectRouletteBet('low')">1–18</button><button class="bet-target" data-kind="high" onclick="selectRouletteBet('high')">19–36</button></div><div class="panel" style="margin-top:12px;padding:14px"><div class="row between"><b>YOUR SELECTED BET</b><span id="rouletteBetLabel" class="gold">RED</span></div><p class="small-note">Klicke auf eine Zahl oder einen Außenwetten-Button. Setze dann deinen Chip.</p><button class="btn red" id="rouletteSpin" onclick="spinRoulette()">SPIN THE WHEEL</button><div class="table-message" id="rouletteResult"></div></div></div></div>`)}
+const redNums=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
+let chosenNumber=null;
+function initRoulette(){
+ const order=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+ $('rouletteBoard').innerHTML=Array.from({length:37},(_,n)=>n).map(n=>`<button class="r-cell ${n===0?'green-cell':redNums.includes(n)?'red-cell':''}" onclick="selectRouletteBet('number',${n})">${n}</button>`).join('');
+ $('rouletteNumbers').innerHTML=order.map((n,i)=>{const a=i*360/37-90,r=142;return `<span class="rnum" style="transform:translate(${Math.cos(a*Math.PI/180)*r-11}px,${Math.sin(a*Math.PI/180)*r-11}px)">${n}</span>`}).join('');
+ chosenNumber=null;rouletteSelection={kind:'red',number:17,chip:currentChip};$('rouletteBetLabel').textContent='RED';
+}
+function selectRouletteBet(kind,n=null){
+ rouletteSelection.kind=kind;rouletteSelection.number=n;
+ document.querySelectorAll('.bet-target').forEach(b=>b.classList.toggle('selected',b.dataset.kind===kind));
+ $('rouletteBetLabel').textContent=kind==='number'?'NUMBER '+n:kind.toUpperCase();
+}
+function spinRoulette(){
+ if(rouletteBusy)return;const stake=currentChip;if(!takePoints(stake))return;
+ rouletteBusy=true;$('rouletteSpin').disabled=true;
+ const wheel=$('rouletteWheel'),ball=$('ballTrack');wheel.classList.remove('spinning');ball.classList.remove('spinning');void wheel.offsetWidth;wheel.classList.add('spinning');ball.classList.add('spinning');
+ const result=Math.floor(Math.random()*37),kind=rouletteSelection.kind;
+ setTimeout(()=>{
+  let win=false,mult=0;const isRed=redNums.includes(result);
+  if(kind==='red'&&isRed||kind==='black'&&result!==0&&!isRed||kind==='even'&&result!==0&&result%2===0||kind==='odd'&&result%2===1||kind==='low'&&result>=1&&result<=18||kind==='high'&&result>=19&&result<=36){win=true;mult=2}
+  if(kind==='number'&&result===rouletteSelection.number){win=true;mult=36}
+  const payout=win?stake*mult:0;
+  $('rouletteResult').textContent=`${result} · ${result===0?'GREEN':isRed?'RED':'BLACK'} — ${win?'WIN! +'+fmt(payout)+' points':'No match this round.'}`;
+  finishRound('Roulette',stake,payout);rouletteBusy=false;$('rouletteSpin').disabled=false;
+  wheel.classList.remove('spinning');ball.classList.remove('spinning');
+ },4100);
+}
+
+/* Slots */
+function slotsMarkup(){return playFrame('slots',`<div class="slot-cabinet"><div class="slot-marquee">★ ROYAL SLOTS ★</div><div class="slot-lights">${Array.from({length:12},()=>'<i></i>').join('')}</div><div class="slot-window">${[1,2,3].map(i=>`<div class="reel-window"><div class="reel-strip" id="reel${i}"></div></div>`).join('')}</div><div class="slot-controls"><div class="small-note">PULL TO SPIN</div><button class="slot-lever" id="slotSpin" onclick="spinSlots()">↻</button></div><div class="slot-result" id="slotResult">LINE UP THE SYMBOLS</div></div>`)}
+const slotSymbols=['🍒','🍋','🍇','🔔','⭐','7️⃣','💎'];
+function initSlots(){for(let i=1;i<=3;i++)$('reel'+i).innerHTML=Array.from({length:12},(_,j)=>`<div class="reel-symbol">${slotSymbols[(j+i*2)%slotSymbols.length]}</div>`).join('')}
+function spinSlots(){
+ if(slotBusy)return;const stake=currentChip;if(!takePoints(stake))return;slotBusy=true;$('slotSpin').disabled=true;
+ const outcomes=Array.from({length:3},()=>slotSymbols[Math.floor(Math.random()*slotSymbols.length)]);
+ [1,2,3].forEach((n)=>{
+  const strip=$('reel'+n);const seq=Array.from({length:18},(_,i)=>slotSymbols[Math.floor(Math.random()*slotSymbols.length)]);seq[16]=outcomes[n-1];seq[17]=outcomes[n-1];strip.innerHTML=seq.map(s=>`<div class="reel-symbol">${s}</div>`).join('');
+  strip.style.transition='none';strip.style.transform='translateY(0)';
+  requestAnimationFrame(()=>{strip.style.transition=`transform ${1.15+n*.48}s cubic-bezier(.12,.72,.12,1)`;strip.style.transform=`translateY(-${16*129}px)`});
+ });
+ setTimeout(()=>{
+  let payout=0;if(outcomes.every(s=>s===outcomes[0]))payout=stake*(outcomes[0]==='7️⃣'?12:7);else if(outcomes[0]===outcomes[1]||outcomes[1]===outcomes[2]||outcomes[0]===outcomes[2])payout=stake*2;
+  $('slotResult').textContent=payout?`★ WIN! ${outcomes.join('  ')} — +${fmt(payout)} CR ★`:`${outcomes.join('  ')} — TRY AGAIN`;
+  finishRound('Royal Slots',stake,payout);slotBusy=false;$('slotSpin').disabled=false;
+ },2600);
+}
+
+/* Dice */
+function diceMarkup(){return playFrame('dice',`<div class="panel" style="width:min(850px,100%);text-align:center"><div class="table-caption">ROLL THE DICE</div><div class="dice-stage"><div class="die" id="dieOne"></div><div class="die" id="dieTwo"></div></div><div class="row" style="justify-content:center;gap:12px"><label>GUESS TOTAL</label><select id="diceGuess">${Array.from({length:11},(_,i)=>`<option value="${i+2}">${i+2}</option>`).join('')}</select></div><button class="btn" id="diceRoll" style="margin-top:20px" onclick="rollDice()">ROLL DICE</button><div class="table-message" id="diceResult">Choose a total from 2 to 12.</div></div>`)}
+function dieFace(v){const patterns={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};return Array.from({length:9},(_,i)=>`<i class="dot ${patterns[v].includes(i)?'on':''}"></i>`).join('')}
+function initDice(){$('dieOne').innerHTML=dieFace(1);$('dieTwo').innerHTML=dieFace(1)}
+function rollDice(){
+ if(diceBusy)return;const stake=currentChip;if(!takePoints(stake))return;diceBusy=true;$('diceRoll').disabled=true;
+ const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6),sum=a+b;
+ ['dieOne','dieTwo'].forEach(id=>$(id).classList.add('rolling'));
+ setTimeout(()=>{
+  $('dieOne').innerHTML=dieFace(a);$('dieTwo').innerHTML=dieFace(b);
+  ['dieOne','dieTwo'].forEach(id=>$(id).classList.remove('rolling'));
+  const win=sum===Number($('diceGuess').value),payout=win?stake*5:0;
+  $('diceResult').textContent=`${a} + ${b} = ${sum} · ${win?'EXACT HIT! +'+payout:'No match.'}`;
+  finishRound('Dice',stake,payout);diceBusy=false;$('diceRoll').disabled=false;
+ },850);
+}
+
+/* Poker Five Card Draw */
+let pokerState=null;
+function pokerMarkup(){return playFrame('poker',`<div class="table-felt" style="min-height:430px"><div class="hand-area"><div class="hand-label">CPU HAND</div><div class="cards" id="cpuCards"></div></div><div class="table-message" id="pokerMessage">Your five-card draw table.</div><div class="hand-area"><div class="hand-label">YOUR HAND — SELECT CARDS TO DISCARD</div><div class="cards" id="pokerCards"></div></div></div><div class="game-controls"><button class="btn" id="pokerDeal" onclick="pokerDeal()">DEAL HAND</button><button class="btn ghost" id="pokerDraw" onclick="pokerDraw()" disabled>DRAW SELECTED</button></div>`)}
+function pokerDeal(){
+ if(pokerState?.active)return;const stake=currentChip;if(!takePoints(stake))return;
+ pokerState={stake,player:Array.from({length:5},randomCard),cpu:Array.from({length:5},randomCard),discard:[],active:true,drawn:false};
+ renderPoker();$('pokerMessage').textContent='Select cards you want to exchange, then DRAW.';$('pokerDeal').disabled=true;$('pokerDraw').disabled=false;
+}
+function renderPoker(){
+ $('pokerCards').innerHTML=pokerState.player.map((c,i)=>`<div class="play-card ${['♥','♦'].includes(c.suit)?'red':''}" data-corner="${c.rank}${c.suit}" onclick="toggleDiscard(${i})" style="${pokerState.discard.includes(i)?'transform:translateY(-13px);outline:3px solid #e6c77c':''}"><span class="suit">${c.suit}</span></div>`).join('');
+ $('cpuCards').innerHTML=pokerState.cpu.map(()=>cardHTML(null,true)).join('');
+}
+function toggleDiscard(i){if(!pokerState?.active||pokerState.drawn)return;const a=pokerState.discard;if(a.includes(i))pokerState.discard=a.filter(x=>x!==i);else if(a.length<3)a.push(i);renderPoker()}
+function evaluatePoker(hand){
+ const vals=hand.map(c=>ranks.indexOf(c.rank)+1).sort((a,b)=>a-b),counts={};hand.forEach(c=>counts[c.rank]=(counts[c.rank]||0)+1);
+ const groups=Object.values(counts).sort((a,b)=>b-a),flush=hand.every(c=>c.suit===hand[0].suit),straight=vals.every((v,i)=>i===0||v===vals[i-1]+1);
+ if(flush&&straight)return 8;if(groups[0]===4)return 7;if(groups[0]===3&&groups[1]===2)return 6;if(flush)return 5;if(straight)return 4;if(groups[0]===3)return 3;if(groups[0]===2&&groups[1]===2)return 2;if(groups[0]===2)return 1;return 0;
+}
+const pokerRanks=['High card','One pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush'];
+function pokerDraw(){
+ if(!pokerState?.active||pokerState.drawn)return;pokerState.player=pokerState.player.map((c,i)=>pokerState.discard.includes(i)?randomCard():c);pokerState.drawn=true;
+ const p=evaluatePoker(pokerState.player),c=evaluatePoker(pokerState.cpu);renderPoker();$('cpuCards').innerHTML=pokerState.cpu.map(x=>cardHTML(x)).join('');
+ const win=p>c,push=p===c,payout=win?pokerState.stake*2:push?pokerState.stake:0;
+ $('pokerMessage').textContent=`You: ${pokerRanks[p]} · CPU: ${pokerRanks[c]} — ${win?'YOU WIN':push?'PUSH':'CPU WINS'}`;
+ $('pokerDraw').disabled=true;$('pokerDeal').disabled=false;pokerState.active=false;finishRound('Poker',pokerState.stake,payout);
+}
+
+/* Baccarat and higher/lower */
+function simpleMarkup(id){return playFrame(id,`<div class="panel" style="width:min(700px,100%);text-align:center"><div class="table-caption">${id==='baccarat'?'PLAYER VS BANKER':'NEXT CARD CHALLENGE'}</div><div class="cards" id="simpleCards"></div><div class="row" style="justify-content:center;margin:15px"><select id="simpleChoice">${(id==='baccarat'?['Player','Banker']:['Higher','Lower']).map(x=>`<option>${x}</option>`).join('')}</select></div><button class="btn" onclick="playSimple('${id}')">PLAY ROUND</button><div class="table-message" id="simpleResult"></div></div>`)}
+let higherValue=7;
+function initHigher(){higherValue=2+Math.floor(Math.random()*12);$('simpleCards').innerHTML=cardHTML(card(ranks[higherValue-1],suits[Math.floor(Math.random()*4)]));}
+function playSimple(id){
+ const stake=currentChip;if(!takePoints(stake))return;let win=false,payout=0;
+ if(id==='baccarat'){
+  const p=Math.floor(Math.random()*10),b=Math.floor(Math.random()*10),winner=p===b?'Tie':p>b?'Player':'Banker',choice=$('simpleChoice').value;
+  win=winner===choice;payout=win?stake*2:winner==='Tie'?stake:0;$('simpleResult').textContent=`Player ${p} · Banker ${b} — ${winner} wins`;
+ }else{
+  const next=2+Math.floor(Math.random()*12),guess=$('simpleChoice').value;win=guess==='Higher'?next>higherValue:next<higherValue;payout=win?stake*2:0;$('simpleResult').textContent=`Next card value: ${next} — ${win?'Correct!':'Not this time.'}`;higherValue=next;
+ }
+ $('simpleResult').className='table-message '+(payout>stake?'positive':'');finishRound(id,stake,payout);
+}
+
+/* markup routing */
+function gameMarkup(id){if(id==='blackjack')return blackjackMarkup();if(id==='roulette')return rouletteMarkup();if(id==='slots')return slotsMarkup();if(id==='dice')return diceMarkup();if(id==='poker')return pokerMarkup();return simpleMarkup(id)}
+function renderStats(){
+ $('sIncome').textContent=fmt(data.earned)+' CR';$('sExpenses').textContent=fmt(data.spent)+' CR';$('sNet').textContent=fmt(data.earned-data.spent)+' CR';$('sWinrate').textContent=(data.rounds?Math.round(data.wins/data.rounds*100):0)+'%';$('sWins').textContent=data.wins;$('sLosses').textContent=data.losses;$('sRounds').textContent=data.rounds;$('sBiggest').textContent=fmt(data.best)+' CR';
+ $('historyRows').innerHTML=data.history.length?data.history.map(h=>`<tr><td>${h.game}</td><td>${fmt(h.stake)}</td><td>${h.change>0?'WIN':h.change===0?'PUSH':'LOSS'}</td><td style="color:${h.change>=0?'#77d99b':'#f18a8a'}">${h.change>0?'+':''}${fmt(h.change)}</td></tr>`).join(''):'<tr><td colspan="4" class="muted">No games played yet.</td></tr>';
+ const c=$('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height,arr=data.chart.length?data.chart:[10000],min=Math.min(0,...arr),max=Math.max(10000,...arr),range=max-min||1;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#ffffff18';for(let i=0;i<5;i++){let y=20+i*(h-40)/4;ctx.beginPath();ctx.moveTo(20,y);ctx.lineTo(w-20,y);ctx.stroke()}ctx.beginPath();arr.forEach((v,i)=>{let x=20+(arr.length===1?0:i*(w-40)/(arr.length-1)),y=h-20-(v-min)/range*(h-40);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle='#e2c47e';ctx.lineWidth=4;ctx.stroke();
+}
+function renderScore(){
+ const rows=[{name:'RoyalAce',wins:94,score:16800},{name:'LuckySeven',wins:82,score:12400},{name:'TheDealer',wins:75,score:9100},{name:'GreenFelt',wins:61,score:7600},{name:'You',wins:data.wins,score:data.earned-data.spent}].sort((a,b)=>b.score-a.score);
+ $('scoreRows').innerHTML=rows.map((r,i)=>`<tr><td>#${i+1}</td><td>${r.name}</td><td>${r.wins}</td><td>${fmt(r.score)} CR</td></tr>`).join('');
+}
+function createLobby(){lobbyCode=Math.random().toString(36).slice(2,8).toUpperCase();$('lobbyStatus').classList.remove('hidden');$('lobbyStatus').innerHTML=`<div class="kicker">PRIVATE ROOM PREVIEW</div><h2>LOBBY CREATED</h2><div style="font:700 48px Georgia;color:var(--gold2);letter-spacing:8px">${lobbyCode}</div><p class="muted">Teile diesen Code mit deinen Freunden. Die echte Online-Verbindung folgt mit Firebase.</p><button class="btn ghost" onclick="navigator.clipboard?.writeText('${lobbyCode}');toast('Code copied')">COPY CODE</button>`}
+function joinLobby(){const code=$('joinCode').value.trim().toUpperCase();if(code.length!==6){toast('Enter a six-character code.');return}toast('Online lobby connection is coming in a later version.')}
+function setSetting(k,v){data.settings[k]=v;persist();toast('Settings saved');}
+function applySettings(){['cardSkin','language','background'].forEach(k=>{if($(k))$(k).value=data.settings[k]});if(data.settings.background==='red')document.documentElement.style.setProperty('--felt','#64212c');else if(data.settings.background==='blue')document.documentElement.style.setProperty('--felt','#16415e');else document.documentElement.style.setProperty('--felt','#075333')}
+function resetGame(){if(!confirm('Reset all local progress and credits?'))return;data={...defaults,settings:{...defaults.settings}};persist();renderStats();toast('Local profile reset');showPage('home')}
+updateHeader();applySettings();drawWheel();window.addEventListener('resize',()=>{if(!$('games').classList.contains('hidden'))drawWheel()});
+</script>
+</body>
+</html>
